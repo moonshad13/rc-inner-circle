@@ -161,7 +161,7 @@ const WRONG='That email doesn’t look right. Mind checking it?', NEED='We’ll 
 const good=n=>{ const i=form.elements[n]; return n==='consent'?i.checked:n==='email'?okEmail(i.value):!!i.value.trim(); };
 const TICK='Tick the box so we can send your Inner Circle updates.', check=n=>{ const i=form.elements[n]; err(i,good(n)?'':n==='consent'?TICK:n==='email'&&i.value.trim()?WRONG:NEED); return good(n); };
 const pen=document.createElement('canvas').getContext('2d'), join=$('.join'), seat=$('.seat');
-function settle(){ if(innerWidth<=820) return; const who=$('#who'), c=getComputedStyle(who), f=form.hidden?$('.already'):form, size=parseFloat(c.fontSize), s=+who.style.scale||1; pen.font=`500 ${size}px "Hanken Grotesk"`; pen.letterSpacing=c.letterSpacing;
+function settle(){ if(innerWidth<=820) return; const who=$('#who'), c=getComputedStyle(who), f=form.hidden?$('.already'):form, size=parseFloat(c.fontSize), s=+who.style.scale||1; pen.font=`500 ${size}px "IC Sans"`; pen.letterSpacing=c.letterSpacing;
   const m=pen.measureText(who.textContent), lh=who.offsetHeight, base=(lh-m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2+m.fontBoundingBoxAscent, ink=who.offsetTop+lh/2+(base+m.actualBoundingBoxDescent-lh/2)*s; // where the letters really end
   const k=Math.min(1,f.offsetHeight*.42/ink), put=(n,v)=>join.style.setProperty(n,v), side=f.offsetHeight*.91-ink*k;
   who.style.marginLeft=m.actualBoundingBoxLeft*s+'px'; put('--my',f.offsetTop+'px'); put('--ms',side/join.clientHeight); put('--sk',k); put('--sy',f.offsetTop+f.offsetHeight-ink*k-seat.offsetTop+'px'); }
@@ -226,7 +226,7 @@ if(still) city.classList.add('lit'); else run(dallas,()=>{ const r=dallas.getBou
 
 /* ── start: the ring closes with the real download, then the page opens ── */
 (async()=>{ const load=$('.load'), line=$('p',load); let got=0, p=0; requestAnimationFrame(paint);
-  await Promise.all([document.fonts.load('500 1em "Hanken Grotesk"').catch(()=>{}),loading]); await show(); line.style.opacity=1;
+  await Promise.all([document.fonts.load('500 1em "IC Sans"').catch(()=>{}),loading]); await show(); line.style.opacity=1;
   const jobs=(view==='landing'?[$('.say img')]:$$('main:not([hidden]) img').slice(0,2)).map(i=>i.decode().catch(()=>{}).then(()=>got++)); // only what the first screen shows
   if(!still) await new Promise(r=>{ const t0=performance.now(); let last=t0, v=0, done=false; (function f(n){ const dt=Math.min(50,n-last), to=n-t0>6000||got>=jobs.length?1:.25+.5*got/jobs.length; last=n;
     v+=(Math.min(1/1150,(to-p)*.0042)-v)*Math.min(1,dt/140); p=full=Math.min(1,p+v*dt); if(p>.9) load.classList.add('full'); if(p>.975&&!done){ done=true; r(); } if(p<.9995) requestAnimationFrame(f); else full=1; })(t0); }); // one speed that eases in and out; the page starts to open while the ring is still settling

@@ -7,7 +7,7 @@
   --track:#1F2321;--a0:#1E7A4C;--a1:#37A96E;--a2:#64DB9F;--night:#0F3D27;--jg:#1C6A40;--jt:#fff;--ja:#226F46;--jb:#37A96E}
 *{box-sizing:border-box;margin:0;min-width:0}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
-body{color:var(--ink);font:400 18px/1.5 "Hanken Grotesk",system-ui,sans-serif;font-feature-settings:"calt" 0;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{color:var(--ink);font:400 18px/1.5 "IC Sans",system-ui,sans-serif;font-feature-settings:"calt" 0;-webkit-font-smoothing:antialiased;overflow-x:clip}
 [hidden]{display:none!important}
 ul,ol{list-style:none;padding:0}
 a{color:inherit}

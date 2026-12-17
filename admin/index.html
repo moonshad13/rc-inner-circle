@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Inner Circle admin</title>
+<base href="/rc-inner-circle/">
+<meta name="ic-config" content="{}">
+<script src="demo.js"></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap">
+<style>.demo-note{position:fixed;left:16px;bottom:16px;z-index:60;display:flex;gap:16px;align-items:center;padding:10px 18px;border-radius:99px;background:var(--card,#fff);color:var(--ink,#141414);border:1px solid var(--line,#DADFDC);font-size:14px;font-weight:500;box-shadow:0 8px 30px #0000001f}.demo-note b{color:var(--key,#1E7A4C);font-weight:500}.demo-note a{color:inherit;text-underline-offset:3px}.demo-hint{font-size:14px;color:var(--soft,#4F4F4F);margin-top:18px}.demo-hint a{color:inherit}@media(max-width:820px){.demo-note{left:12px;bottom:calc(86px + env(safe-area-inset-bottom));font-size:13px;padding:8px 14px;gap:12px}}</style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 23 23'><path d='M0 0h23v7.5H7.5V23H0zM15 15.3h8V23h-8z' fill='%2337A86E'/></svg>">
+<style>
+:root{--bg:#F2F4F3;--card:#fff;--ink:#141414;--soft:#4F4F4F;--line:#DADFDC;--green:#37A96E;--key:#1E7A4C;--bad:#B4382E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Hanken Grotesk",system-ui,sans-serif;font-feature-settings:"calt" 0}
+header{display:flex;align-items:center;gap:28px;padding:18px clamp(16px,4vw,48px);background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+header img{height:20px;display:block}
+nav{display:flex;gap:6px;flex:1}
+nav button,.ghost{font:inherit;border:0;background:none;padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--ink)}
+nav button[aria-current]{background:var(--bg)}
+main{padding:28px clamp(16px,4vw,48px) 80px;max-width:1300px;margin:0 auto}
+h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0 0 20px}h2{font-weight:500;font-size:22px;margin:28px 0 12px}
+.card{background:var(--card);border-radius:20px;padding:22px;margin-bottom:18px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:16px}
+label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-width:0}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--key)}
+.check{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:16px}
+.btn{font:inherit;font-weight:500;color:#fff;background:var(--key);border:0;border-radius:999px;padding:10px 20px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.light{background:var(--bg);color:var(--ink)}.btn:disabled{opacity:.5;cursor:default}
+.count{color:var(--soft);margin:0 0 10px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 10px;border-top:1px solid var(--line);vertical-align:top;white-space:nowrap}
+th{font-weight:500;color:var(--soft);border-top:0}
+td.wrap{white-space:normal;min-width:180px}
+.tag{font-size:13px;color:var(--soft)}
+.events{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.events button{all:unset;cursor:pointer;background:var(--card);border-radius:16px;overflow:hidden;display:grid}
+.events img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--line)}
+.events span{padding:12px 14px 14px}.events b{font-weight:500;display:block}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.form .full{grid-column:1/-1}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.thumbs figure{margin:0;position:relative}.thumbs img{width:96px;height:72px;object-fit:cover;border-radius:8px;display:block}
+.thumbs button{position:absolute;top:4px;right:4px;border:0;border-radius:999px;background:#000a;color:#fff;cursor:pointer;width:22px;height:22px;line-height:1}
+.row{display:grid;grid-template-columns:1fr 2fr 1.4fr auto auto;gap:8px;align-items:center;margin-bottom:8px}
+.row img{width:56px;height:42px;object-fit:cover;border-radius:6px}
+.msg{min-height:1.5em;color:var(--key);margin:10px 0 0}.msg.bad{color:var(--bad)}
+.gate{max-width:420px;margin:12vh auto;text-align:center}.gate form{display:grid;gap:12px;margin-top:20px}
+[hidden]{display:none!important}
+@media(max-width:700px){.row{grid-template-columns:1fr}header{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><img src="assets/rc-logo.svg" alt="RideCentric"><nav hidden><button type="button" data-tab="members" aria-current="true">Members</button><button type="button" data-tab="events">Events</button><button type="button" data-tab="benefits">Benefits</button></nav><button class="ghost" id="out" type="button" hidden>Sign out</button></header>
+
+<main id="gate" class="gate" hidden><h1>Inner Circle admin</h1><p class="expired tag" hidden>That link has expired or was already used. Ask for a new one.</p>
+  <form><input type="email" name="email" placeholder="Your RideCentric email" autocomplete="email" required><button class="btn">Email me a sign-in link</button></form><p class="msg" role="status"></p></main>
+
+<main id="members" hidden>
+  <h1>Members</h1>
+  <form class="bar" id="filter"><label>Search<input name="q" placeholder="Name or email"></label><label>Source<select name="src"><option value="">All sources</option></select></label>
+    <label>Joined from<input type="date" name="from"></label><label>to<input type="date" name="to"></label><button class="btn light">Show</button><a class="btn" id="csv" href="api/admin/members.csv" download>Download CSV</a></form>
+  <p class="count" role="status"></p>
+  <div class="card scroll"><table><thead><tr><th>No.</th><th>Name</th><th>Email</th><th>Source</th><th>Joined</th><th>Last sign-in</th><th>Status</th><th></th></tr></thead><tbody></tbody></table></div>
+</main>
+
+<main id="events" hidden>
+  <div class="bar"><h1 style="flex:1;margin:0">Events</h1><button class="btn" type="button" id="new">New event</button></div>
+  <div class="events" id="list"></div>
+  <form class="card" id="event" hidden><h2 style="margin-top:0">Event</h2><div class="form">
+    <label>Name<input name="name" maxlength="120" required></label><label>Address (photos/…)<input name="slug" pattern="[a-z0-9]+(-[a-z0-9]+)*" maxlength="60" required></label>
+    <label>Date<input type="date" name="date" required></label><label>Dropbox folder link<input name="gallery" type="url" placeholder="https://www.dropbox.com/…"></label>
+    <div class="full"><label>Cover photo<input type="file" accept="image/*" data-for="cover"></label><div class="thumbs" id="cover"></div></div>
+    <div class="full"><label>Preview photos (a few)<input type="file" accept="image/*" multiple data-for="previews"></label><div class="thumbs" id="previews"></div></div>
+    <label class="check full"><input type="checkbox" name="published"> Published: members can see it</label></div>
+    <div class="bar" style="margin:18px 0 0"><button class="btn">Save event</button><button class="btn light" type="button" id="cancel">Close</button><button class="ghost" type="button" id="delete" style="color:var(--bad)">Delete event</button></div><p class="msg" role="status"></p></form>
+</main>
+
+<main id="benefits" hidden>
+  <h1>Benefits</h1><p class="tag">Shown on the landing page in this order. The first three under “Every member receives” fill the three cards.</p>
+  <form id="perks"><h2>Every member receives</h2><div data-group="every"></div><button class="btn light" type="button" data-add="every">Add</button>
+    <h2>For your chance to win</h2><div data-group="win"></div><button class="btn light" type="button" data-add="win">Add</button>
+    <div class="bar" style="margin-top:24px"><button class="btn">Save benefits</button></div><p class="msg" role="status"></p></form>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>

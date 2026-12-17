@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<base href="/rc-inner-circle/">
+<meta name="ic-config" content="{}">
+<script src="demo.js"></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap">
+<style>.demo-note{position:fixed;left:16px;bottom:16px;z-index:60;display:flex;gap:16px;align-items:center;padding:10px 18px;border-radius:99px;background:var(--card,#fff);color:var(--ink,#141414);border:1px solid var(--line,#DADFDC);font-size:14px;font-weight:500;box-shadow:0 8px 30px #0000001f}.demo-note b{color:var(--key,#1E7A4C);font-weight:500}.demo-note a{color:inherit;text-underline-offset:3px}.demo-hint{font-size:14px;color:var(--soft,#4F4F4F);margin-top:18px}.demo-hint a{color:inherit}@media(max-width:820px){.demo-note{left:12px;bottom:calc(86px + env(safe-area-inset-bottom));font-size:13px;padding:8px 14px;gap:12px}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RideCentric Inner Circle</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 23 23'><path d='M0 0h23v7.5H7.5V23H0zM15 15.3h8V23h-8z' fill='%2337A86E'/></svg>">
+<link rel="stylesheet" href="style.css?v=38">
+<script src="first.js"></script>
+</head>
+<body>
+<!-- the inner circle: a soft ring closes while the page loads, fills into circles inside circles in the hero, and the innermost one travels on as a picture -->
+<canvas id="orb" aria-hidden="true"></canvas>
+<div class="load" role="status"><p>Saving<br>your <b>spot<i></i></b></p></div>
+
+<header class="bar">
+  <a class="lockup" href="./"><img src="assets/rc-logo.svg" alt="RideCentric" width="200" height="23"><span>Inner Circle</span></a>
+  <nav class="links" aria-label="Main"><a href="./" data-to="win">Experiences</a><a href="./" data-to="how">How it works</a><a href="./" data-to="network">Network</a><a href="photos">Photos</a></nav>
+  <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z"/></svg></button>
+  <a class="btn small" data-to="join" href="./">Join</a>
+  <button class="burger" type="button" popovertarget="menu" aria-label="Menu"><i></i><i></i></button>
+</header>
+<nav id="menu" popover aria-label="Menu"><button type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><a href="./" data-to="win">Experiences</a><a href="./" data-to="how">How it works</a><a href="./" data-to="network">Network</a><a href="photos">Photos</a><a href="./" data-to="join">Join</a></nav>
+
+<!-- Landing -->
+<main id="landing">
+  <!-- the picture that travels: shown only while it is on its way from one place (data-slot) to the next -->
+  <div id="pic" aria-hidden="true"><img src="assets/light/belonging.webp" alt=""><img src="assets/light/experiences.webp" alt=""><img src="assets/light/phone.webp" alt=""></div>
+
+  <section class="hero">
+    <div class="hero-copy"><h1 aria-label="Your Priority Pass to RideCentric’s Inner Circle"><span aria-hidden="true"><i>Your Priority Pass</i></span><span aria-hidden="true"><i>to RideCentric’s</i></span><span aria-hidden="true"><i>Inner Circle</i></span></h1>
+      <p>Early access, special experiences and your event photos, for the clients and partners who keep us moving.</p><a class="btn" data-to="join" href="./">Secure My Priority Status</a></div>
+    <div class="slot" role="img" aria-label="Soft green circles, one inside the other"></div>
+  </section>
+
+  <section class="why"><div class="stick">
+    <p class="say">To make the people <span class="slot"><img src="assets/light/belonging.webp" alt=""></span> who keep RideCentric moving feel <u>seen,</u> <u>valued</u> and <u>part of something.</u></p>
+    <p class="say two">Once you’re in, you’re first: first to know, first to be invited, first to be thanked.</p>
+  </div></section>
+
+  <section class="win" id="win"><div class="stick">
+    <header><h2>For your <u>chance to win</u></h2><p class="arrows"><button type="button" aria-label="Back" disabled><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></p></header>
+    <ul id="prizes" tabindex="0" aria-label="Experiences"></ul>
+    <p class="fine">Offered as chances to win or selected invitations, not guaranteed to every member.</p>
+  </div></section>
+
+  <section class="four"><div class="stick">
+    <ul>
+      <li><button type="button"><h2>Recognition</h2></button><p><span>Known by name, thanked and remembered.</span></p></li>
+      <li><button type="button"><h2>Access</h2></button><p><span>Priority invitations and early news.</span></p></li>
+      <li><button type="button"><h2>Belonging</h2></button><p><span>A close circle from sports, hospitality and business.</span></p></li>
+      <li><button type="button"><h2>Experiences</h2></button><p><span>Gameday suites, meet and greets, and the photos to keep.</span></p></li>
+    </ul>
+    <div class="slot"><img src="assets/light/people.webp" alt=""><img src="assets/light/access.webp" alt=""><img src="assets/light/belonging.webp" alt=""><img src="assets/light/experiences.webp" alt=""></div>
+  </div></section>
+
+  <section class="how" id="how"><div class="stick">
+    <h2>How it works</h2>
+    <div class="flow"><svg class="lanes ahead" aria-hidden="true"></svg><svg class="lanes" aria-hidden="true"></svg><ol id="steps"></ol></div>
+  </div></section>
+
+  <section class="every"><div class="stick">
+    <h2>Every member receives</h2>
+    <ul>
+      <li><div><img src="assets/light/guests.webp" alt=""></div><h3>Event photo access</h3><p>Your photos, ready after every event.</p></li>
+      <li><div><img src="assets/light/invite.webp" alt=""></div><h3>Early access</h3><p>First to know, first to be invited.</p></li>
+      <li><div><img src="assets/light/news.webp" alt=""></div><h3>Inner Circle news</h3><p>Short updates from RideCentric.</p></li>
+    </ul>
+  </div></section>
+
+  <section class="network" id="network"><div class="stick">
+    <h2>Our network</h2>
+    <div class="web"><svg aria-hidden="true"></svg>
+      <div class="side"><h3>Sports</h3><ul id="sports"></ul></div>
+      <div class="heart" aria-hidden="true"></div>
+      <div class="side"><h3>Hotels</h3><ul id="hotels"></ul></div></div>
+  </div></section>
+
+  <section class="join" id="join">
+    <!-- the RideCentric mark has four parts and the form has four answers: each answer sets one part, and all four make the official logo -->
+    <svg class="mark" viewBox="0 .2987 22.6731 22.4773" aria-hidden="true"><path d="M0 .2987H22.6731V7.7911H0z"/><path d="M0 7.73H7.5465V22.776H0z"/><path d="M7.5265 7.77H15.1267V15.2836H7.5265z"/><path d="M15.1267 15.2836H22.6731V22.776H15.1267z"/></svg>
+    <div class="seat"><p>This spot is saved for</p><b id="who">you</b></div>
+    <form id="form" novalidate><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <h2>Claim your spot.</h2>
+      <div class="pair"><label class="f"><input name="first" placeholder=" " autocomplete="given-name" maxlength="40" required><span>First name</span><em role="alert"></em></label><label class="f"><input name="last" placeholder=" " autocomplete="family-name" maxlength="40" required><span>Last name</span><em role="alert"></em></label></div>
+      <label class="f"><input name="email" type="email" placeholder=" " autocomplete="email" inputmode="email" required><span>Work email</span><em role="alert"></em></label>
+      <label class="check"><input type="checkbox" name="consent" required><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5.5 12.5 4.3 4.3 8.7-9.3"/></svg></i><span>I’d like Inner Circle updates from RideCentric. I can unsubscribe anytime.</span><em role="alert"></em></label>
+      <button class="btn">Secure My Priority Status</button>
+      <p class="oops" role="alert" hidden>Something went wrong on our side. Try again in a moment, or email <a href="mailto:mkt@ridecentric.com">mkt@ridecentric.com</a>.</p>
+      <p class="fine">Name + work email · used for Inner Circle updates · <a href="terms">Terms</a></p>
+    </form>
+    <div class="already" hidden><h2>You’re already in.</h2><p></p></div>
+  </section>
+
+  <section class="faq">
+    <h2>Questions</h2>
+    <div>
+      <details name="q"><summary>Who can join?</summary><p>Anyone who rides, books or partners with RideCentric.</p></details>
+      <details name="q"><summary>Is it free?</summary><p>Yes. Membership costs nothing.</p></details>
+      <details name="q"><summary>What happens to my email?</summary><p>We use it for Inner Circle updates only. Unsubscribe anytime.</p></details>
+      <details name="q"><summary>How do I find my photos?</summary><p>Open Photos, enter your work email and tap the link we send.</p></details>
+      <details name="q"><summary>Does every member get every experience?</summary><p>Experiences are chances to win or selected invitations, so not every member receives each one.</p></details>
+    </div>
+  </section>
+</main>
+
+<!-- Welcome -->
+<main id="welcome" hidden>
+  <section class="in"><p class="big">You’re in. Welcome to the Inner Circle</p><h1 id="full" class="no">Jordan Ellis</h1>
+    <p class="big">Founding Member, joined <span id="since"></span></p>
+    <a class="btn" href="photos">Find your photos</a><p class="fine">Check your inbox. Your welcome note is on its way.</p></section>
+  <section class="yours"><h2>Now yours</h2><ul><li><b>Every member receives</b><span>Event photo access, early access and Inner Circle news.</span></li><li><b>For your chance to win</b><span>Meet and greets, suite nights, dinners and more. Offered as chances to win or selected invitations.</span></li></ul><p class="psst">Pssst… we’re just getting started.</p></section>
+</main>
+
+<!-- Terms: everything here comes from the brief; the legal wording is still to come from Marketing -->
+<main id="terms" hidden><section class="terms"><h1>Terms</h1><div>
+  <p class="big">Sample text. The final wording comes from RideCentric Marketing.</p>
+  <h2>Membership</h2><p>The Inner Circle is for anyone who rides, books or partners with RideCentric. Membership costs nothing.</p>
+  <h2>Chances to win</h2><p>Experiences are offered as chances to win or selected invitations. They are not guaranteed to every member.</p>
+  <h2>Your details</h2><p>We ask for your name and work email and use them for Inner Circle updates only. You can unsubscribe anytime.</p>
+  <h2>Event photos</h2><p>Photos are for signed-in members. Download and share them with family, clients and colleagues.</p>
+  <h2>Contact</h2><p><a href="mailto:mkt@ridecentric.com">mkt@ridecentric.com</a></p>
+</div></section></main>
+
+<!-- Photos, signed out -->
+<main id="photos" hidden>
+  <section class="gate"><div class="vault" aria-hidden="true"><canvas></canvas><div><img src="assets/light/belonging.webp" alt=""><img src="assets/light/mingle.webp" alt=""><img src="assets/light/experiences.webp" alt=""></div></div>
+    <div><h1>Your moments, all in one place.</h1>
+      <p class="big expired" role="status" hidden>That link has expired or was already used. Enter your work email for a new one.</p>
+      <form id="gate" novalidate><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="f"><input name="email" type="email" placeholder=" " autocomplete="email" inputmode="email" required><span>Work email</span><em role="alert"></em></label><button class="btn">Find your photos</button><p class="oops" role="alert" hidden>Something went wrong on our side. Try again in a moment, or email <a href="mailto:mkt@ridecentric.com">mkt@ridecentric.com</a>.</p></form>
+      <div class="sent" hidden><p class="big">Check your inbox. Your link is on its way.</p></div>
+      <p class="fine">Photos open for members only, with the link we email you. Not in yet? <a data-to="join" href="./">Join the Inner Circle</a></p></div>
+  </section>
+</main>
+
+<!-- Photos, signed in -->
+<main id="all" hidden><section class="events"><h1>Your photos</h1><ul id="events"></ul></section></main>
+
+<!-- One event -->
+<main id="event" hidden><section class="event">
+  <a class="link" href="photos">All events</a><header><h1></h1><p class="big"></p></header>
+  <div class="cover"><img alt=""></div><div class="grid"></div>
+  <div class="open"><p class="big">See every photo from the day.</p><a class="btn gallery" href="photos" target="_blank" rel="noopener">Open the full gallery</a><p class="fine">Download and share with family, clients and colleagues.</p></div>
+</section></main>
+<dialog id="zoom"><img alt=""><button type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></dialog>
+
+<p class="sticky"><a class="btn" data-to="join" href="./">Secure My Priority Status</a></p>
+
+<footer><div class="end"><p class="lockup"><img src="assets/rc-logo.svg" alt="RideCentric" width="200" height="23"><span>Inner Circle</span></p>
+  <p class="social"><a href="https://www.facebook.com/RideCentric">Facebook</a><a href="https://www.instagram.com/ridecentric/">Instagram</a><a href="https://www.linkedin.com/company/ridecentric/">LinkedIn</a><a href="https://linktr.ee/ridecentric">Linktree</a><a href="terms">Terms</a><a href="mailto:mkt@ridecentric.com">mkt@ridecentric.com</a></p></div>
+  <div class="dallas" role="img" aria-label="Downtown Dallas at sunset"><img class="sky" src="assets/light/sky.webp" alt="" loading="lazy"><canvas class="arches" aria-hidden="true"></canvas>
+    <div class="city"><img src="assets/light/city.webp" alt="" loading="lazy">
+      <!-- the green light tubes on the tallest tower, traced from the photograph -->
+      <svg viewBox="0 0 1280 750" aria-hidden="true"><path pathLength="1" d="M434.4 655V177"/><path pathLength="1" d="M445.6 658V165H461.7V148.5L510 143.5 538 152V166"/><path pathLength="1" d="M502.8 642V159L448 165V135L508 128.7 543 140"/><path pathLength="1" d="M517.2 637V161L552 170"/><path pathLength="1" d="M554.7 620V170"/></svg></div></div></footer>
+
+<script type="module" src="app.js?v=38"></script>
+</body>
+</html>
